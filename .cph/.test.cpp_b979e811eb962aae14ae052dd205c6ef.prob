@@ -1,0 +1,1 @@
+{"name":"Local: test","url":"/Users/adityabirla/Downloads/DSA/CF/test.cpp","tests":[{"id":1752218132154,"input":"1\n6\n-1 5 0 0 5 0\n","output":"3"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/Users/adityabirla/Downloads/DSA/CF/test.cpp","group":"local","local":true}
