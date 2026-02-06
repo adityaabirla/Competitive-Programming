@@ -125,6 +125,9 @@ void read(Head& H, Tail&... T) {
 #define pii pair<int,int>
 #define vpii vector<pii>
 #define vvpii vector<vpii>
+#define vb vector<bool>
+#define vvb vector<vb>
+#define vvvb vector<vvb>
 #define gcd(a, b) __gcd((a), (b))
 #define no cout << "NO" << endl;
 #define yes cout << "YES" << endl;

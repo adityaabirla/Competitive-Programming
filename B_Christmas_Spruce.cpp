@@ -291,27 +291,31 @@ void solve()
 {
   int n;
   cin>>n;
-  vvi adj(n);
-  vi degree(n, 0);
+  vvi adj(n+1);
   f(i, 1, n)
   {
-    int x;
-    cin>>x;
-    x--;
-    //parent of i = x;
-    //x -> i is an edge
-    adj[x].push_back(i);
-    degree[x]++;
+    int p;
+    cin>>p;
+    //parent of i+1 is pi
+    // adj[i+1].push_back(p);
+    adj[p].push_back(i+1);
   }
-
-  bool flag = true;
-  dfs(0, -1, adj, flag, degree);
-  if(flag)
+  f(i, 1, n+1)
   {
-    cout<<"Yes\n";
+    if(adj[i].size() == 0) continue; //leaf vertex
+    int cnt = 0;
+    for(auto j : adj[i])
+    {
+      if(adj[j].size() == 0) cnt++;
+    }
+    if(cnt < 3)
+    {
+      cout<<"No\n";
+      return;
+    }
   }
-  else cout<<"No\n";
-  
+  cout<<"Yes\n";
+
 }
 
 int32_t main() 
