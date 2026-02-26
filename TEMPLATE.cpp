@@ -139,18 +139,6 @@ int64_t sum(vector<T> a) {
   }
   return s;
 }
-int query_number = 1;
-void print_query() {
-#ifdef LOCAL
-  cout << "Query #" << query_number++ << ": ";
-#endif
-}
-int test_case_number = 1;
-void print_case() {
-#ifdef LOCAL
-  // cout << "Case #" << test_case_number++ << ": ";
-#endif
-}
 
 #define int int64_t
 

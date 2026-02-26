@@ -282,12 +282,42 @@ void solve()
   vcin(spikes, m);
   string instructions;
   cin>>instructions;
-  vi alive(n, 1);
-  int numberAlive = n;
-  sort(all(robots));
   sort(all(spikes));
-  //do later
+  map<int,vi> mp; //how much left or right we have to move and if we move that much which all robots will die.
+  f(i, 0, n)
+  {
+    if(spikes[0] < robots[i])
+    {
+      int ldis = robots[i] - (*(lower_bound(all(spikes), robots[i]) - 1));
+      mp[-ldis].push_back(i);
+    }
+    if(spikes[m-1] > robots[i])
+    {
+      int rdis = *lower_bound(all(spikes), robots[i]) - robots[i];
+      mp[rdis].push_back(i);
+    }
+  }
+  debug("checkpoint 1");
+  int currPos = 0;
+  int alive = n;
+  vector<bool> dead(n, false);
+  for(auto x : instructions)
+  {
+    if(x == 'L') currPos--;
+    else currPos++;
+    for(auto i : mp[currPos])
+    {
+      if(dead[i]) continue;
+      dead[i] = true;
+      alive--;
+    }
+    mp[currPos].clear();
+    cout<<alive<<" ";
+  }
+  cout<<endl;
   
+  
+
 }
 
 int32_t main() 
